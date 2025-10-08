@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<h2>Welcome to Customer Dashboard</h2>
+
+<div class="row">
+    <!-- Upcoming Events Card -->
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title">Customer Searchs</h5>
+                <p class="card-text">Search and book upcoming events.</p>
+                <a asp-controller="Events" asp-action="CustomerSearch" class="btn btn-primary">Customer Search</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Events Card -->
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title">Upcoming Events</h5>
+                <p class="card-text">View and book upcoming events.</p>
+                <a asp-controller="Events" asp-action="AvailableEvents" class="btn btn-primary">View Events</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Card -->
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title">My Bookings</h5>
+                <p class="card-text">Confirm or cancel your bookings.</p>
+                <a asp-controller="CustomerDashboard" asp-action="MyBookings" class="btn btn-success">Manage Bookings</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Card -->
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4">
+            <div class="card-body text-center">
+                <h5 class="card-title">Edit Profile</h5>
+                <p class="card-text">Update your personal information.</p>
+                <a asp-controller="Users" asp-action="Edit" asp-route-id="@ViewBag.UserId" class="btn btn-outline-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>

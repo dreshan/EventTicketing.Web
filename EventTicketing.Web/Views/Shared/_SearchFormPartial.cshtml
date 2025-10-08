@@ -1,0 +1,52 @@
+﻿@* NOTE: This partial view typically does not need a model if it only posts to 
+    an action that takes simple string/DateTime parameters. However, we use 
+    ViewData/ViewBag to retain the user's last search values.
+*@
+
+@* The form uses the asp-controller and asp-action Tag Helpers to specify 
+    where the search query should be sent (EventsController, Index action).
+    Using method="get" ensures the search criteria appear in the URL query string.
+*@
+<form asp-controller="Events" asp-action="Index" method="get" class="search-form-container">
+    <div class="row g-3 align-items-end">
+
+        <div class="col-md-5 col-lg-4">
+            <label for="SearchTerm" class="form-label visually-hidden">Search Events</label>
+            <input type="text"
+                   name="SearchTerm"
+                   id="SearchTerm"
+                   class="form-control form-control-lg"
+                   placeholder="Search by Event Name or Location..."
+                   value="@ViewBag.CurrentSearchTerm" />
+        </div>
+
+        <div class="col-md-3 col-lg-3">
+            <label for="Category" class="form-label visually-hidden">Category</label>
+            <select name="Category" id="Category" class="form-select form-select-lg">
+                <option value="">All Categories</option>
+                <option value="Concert" selected="@(ViewBag.CurrentCategory == "Concert" ? true : false)">Concert</option>
+                <option value="Theatre" selected="@(ViewBag.CurrentCategory == "Theatre" ? true : false)">Theatre</option>
+                <option value="Cultural" selected="@(ViewBag.CurrentCategory == "Cultural" ? true : false)">Cultural Events</option>
+                <option value="Sports" selected="@(ViewBag.CurrentCategory == "Sports" ? true : false)">Sports</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 col-lg-3">
+            <label for="Date" class="form-label visually-hidden">Date</label>
+            <input type="date"
+                   name="Date"
+                   id="Date"
+                   class="form-control form-control-lg"
+                   value="@ViewBag.CurrentDate" />
+        </div>
+
+        <div class="col-md-1 col-lg-2">
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>
+
+@* If you use Bootstrap, you might include some simple styling for a more appealing form layout.
+*@

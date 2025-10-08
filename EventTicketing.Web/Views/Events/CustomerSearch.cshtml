@@ -1,0 +1,57 @@
+﻿@model IEnumerable<EventTicketing.Web.Models.Event>
+
+@{
+    ViewData["Title"] = "Upcoming Events";
+}
+
+<h1>Upcoming Events in Sri Lanka</h1>
+
+<form asp-action="CustomerSearch" method="get" class="mb-4 p-3 border rounded bg-light">
+    <div class="row">
+        <div class="col-md-5">
+            <label class="form-label">Search</label>
+            <input type="text" name="SearchTerm" class="form-control" placeholder="Name or Location" value="@ViewBag.CurrentSearchTerm" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select name="Category" class="form-select">
+                <option value="">All Categories</option>
+                <option value="Concert">Concert</option>
+                <option value="Theatre">Theatre</option>
+                <option value="Cultural">Cultural</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="Date" class="form-control" value="@ViewBag.CurrentDate" />
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    @if (Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">@item.Title</h5>
+                        <p class="card-text">
+                            <strong>@item.EventDate.ToString("dd MMM yyyy")</strong> at @item.EventDate.ToString("hh\\:mm")<br />
+                            <small class="text-muted">@item.Location | @item.Category</small>
+                        </p>
+                        <a asp-controller="Events" asp-action="EventDetails" asp-route-id="@item.Id" asp-route-userId="@ViewBag.UserId" class="btn btn-success btn-sm mt-2">View Tickets</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning">No events found matching your criteria.</div>
+    }
+</div>

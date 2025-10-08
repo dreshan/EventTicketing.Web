@@ -1,0 +1,112 @@
+﻿@model EventTicketing.Web.Models.LoginInputModel
+@{
+    ViewData["Title"] = "Log In to Your Account";
+    // Set a clean layout for the login page, often without a full header/footer
+    Layout = "_LayoutClean"; // Assuming you have a layout for pages without main navigation
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 bg-light">
+    <div class="card shadow-lg p-4 p-md-5 login-card">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h1 class="card-title fw-bold text-primary">Welcome Back!</h1>
+                <p class="text-muted">Sign in to manage your event tickets.</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ReturnUrl" value="@ViewData["ReturnUrl"]" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Identifier" class="form-control" placeholder="Email or Username" />
+                    <label asp-for="Identifier">Email or Username</label>
+                    <span asp-validation-for="Identifier" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Password" class="form-control" type="password" placeholder="Password" />
+                    <label asp-for="Password">Password</label>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" type="checkbox" class="form-check-input" id="rememberMeCheck" />
+                        <label asp-for="RememberMe" class="form-check-label" for="rememberMeCheck">
+                            Remember Me
+                        </label>
+                    </div>
+                    <a href="#" class="text-sm text-decoration-none">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-3">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Log In
+                </button>
+
+                <div class="text-center my-3 text-muted position-relative">
+                    <span class="bg-white px-2 separator-text">OR</span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-outline-dark">
+                        <i class="bi bi-google me-2"></i> Continue with Google
+                    </button>
+                </div>
+
+                <p class="text-center mt-4">
+                    Don't have an account?
+                    <a asp-controller="Users"
+                       asp-action="Create"
+                       class="text-decoration-none fw-bold text-primary">
+                        Sign Up Now!
+                    </a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    /* Custom Styles for better aesthetic */
+    .login-card {
+        max-width: 450px; /* Max width for readability */
+        width: 90%;
+        border-radius: 12px; /* Rounded corners */
+        border: none;
+    }
+
+    .min-vh-100 {
+        /* Optional: Add a subtle background image or pattern if desired */
+        background: linear-gradient(135deg, #f0f2f5 0%, #e0e5e9 100%);
+    }
+
+    .separator-text {
+        z-index: 1;
+        position: relative;
+    }
+
+    .my-3::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        border-top: 1px solid #dee2e6; /* Light gray line */
+        transform: translateY(-50%);
+        z-index: 0;
+    }
+</style>

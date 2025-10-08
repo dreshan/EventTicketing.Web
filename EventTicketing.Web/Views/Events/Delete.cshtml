@@ -1,0 +1,90 @@
+﻿@model EventTicketing.Web.Models.Event
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <h1 class="mb-4 fw-bold text-danger">
+                <i class="bi bi-trash-fill me-2"></i>Delete Event
+            </h1>
+
+            <div class="alert alert-danger p-4 mb-5 shadow-sm border-2 border-danger" role="alert">
+                <h4 class="alert-heading">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Are you absolutely sure?
+                </h4>
+                <p class="lead">
+                    You are about to permanently delete the event **"@Model.Title"**.
+                    This action is **irreversible** and will remove all associated ticket data.
+                </p>
+            </div>
+
+            <h4 class="mb-3 text-secondary">Event Details to be Deleted</h4>
+            <hr class="mb-4" />
+
+            <div class="card p-4 shadow-sm">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 fw-bold">
+                        @Html.DisplayNameFor(model => model.Title)
+                    </dt>
+                    <dd class="col-sm-9">
+                        <span class="fs-5 text-dark">@Html.DisplayFor(model => model.Title)</span>
+                    </dd>
+
+                    <dt class="col-sm-3">
+                        Event Date
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.EventDate.ToString("dd MMMM yyyy @ HH:mm")
+                    </dd>
+
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.Location)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(model => model.Location)
+                    </dd>
+
+                    <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.Organizer)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(model => model.Organizer)
+                    </dd>
+
+                    <dt class="col-sm-3">
+                        Pricing / Inventory
+                    </dt>
+                    <dd class="col-sm-9">
+                        <span class="me-3">Price: <strong class="text-success">@Html.DisplayFor(model => model.Price)</strong></span>
+                        <span>Tickets Left: <strong class="text-info">@Html.DisplayFor(model => model.AvailableTickets)</strong></span>
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <dt class="col-sm-12 mt-3 fw-bold text-primary">
+                            Full Description
+                        </dt>
+                        <dd class="col-sm-12 text-muted">
+                            @Html.DisplayFor(model => model.Description)
+                        </dd>
+                    }
+
+                </dl>
+            </div>
+
+            <form asp-action="Delete" class="mt-5">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger btn-lg px-5 me-3">
+                    <i class="bi bi-trash me-2"></i>Confirm Deletion
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-x-lg me-2"></i>Cancel & Back to List
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

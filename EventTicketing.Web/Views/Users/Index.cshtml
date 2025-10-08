@@ -1,0 +1,89 @@
+﻿@model IEnumerable<EventTicketing.Web.Models.User>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container-fluid py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold text-dark">
+            <i class="bi bi-people-fill me-2 text-primary"></i>User Management
+        </h1>
+        <a asp-action="Create" asp-route-IsAdminCreate="true" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i>Create New User
+        </a>
+        <a asp-controller="AdminDashboard" asp-action="Index" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i>Back to Dashboard
+        </a>
+    </div>
+
+    @* --- Responsive and Enhanced User Table --- *@
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 25%;">
+                        <i class="bi bi-person me-1"></i> User
+                    </th>
+                    <th>
+                        <i class="bi bi-envelope me-1"></i> @Html.DisplayNameFor(model => model.Email)
+                    </th>
+                    <th class="text-center">
+                        <i class="bi bi-shield-lock me-1"></i> @Html.DisplayNameFor(model => model.Role)
+                    </th>
+                    <th class="text-center">
+                        <i class="bi bi-activity me-1"></i> Status
+                    </th>
+                    <th>
+                        <i class="bi bi-calendar me-1"></i> @Html.DisplayNameFor(model => model.CreatedAt)
+                    </th>
+                    <th class="text-center" style="width: 15%;">
+                        Actions
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-bold">@Html.DisplayFor(modelItem => item.FirstName) @Html.DisplayFor(modelItem => item.LastName)</div>
+                            <div class="small text-muted">(@Html.DisplayFor(modelItem => item.Username))</div>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+                        <td class="text-center">
+                            <span class="badge 
+                                @(item.Role == "Admin" ? "bg-danger" : 
+                                  (item.Role == "Organizer" ? "bg-primary" : "bg-info text-dark"))">
+                                @Html.DisplayFor(modelItem => item.Role)
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge @(item.isActive ? "bg-success" : "bg-secondary")">
+                                @(item.isActive ? "Active" : "Inactive")
+                            </span>
+                        </td>
+                        <td>
+                            @item.CreatedAt.ToString("MMM dd, yyyy")
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning" title="Edit User">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Delete User">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

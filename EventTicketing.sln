@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventTicketing.Web", "EventTicketing.Web\EventTicketing.Web.csproj", "{B4B54005-E2DC-4F6E-9DEB-18F97874513E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B4B54005-E2DC-4F6E-9DEB-18F97874513E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4B54005-E2DC-4F6E-9DEB-18F97874513E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4B54005-E2DC-4F6E-9DEB-18F97874513E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4B54005-E2DC-4F6E-9DEB-18F97874513E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {730920D5-E253-4DF0-B71E-83936F6D9FCC}
+	EndGlobalSection
+EndGlobal

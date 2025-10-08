@@ -1,0 +1,145 @@
+﻿@model EventTicketing.Web.Models.Event
+
+@{
+    ViewData["Title"] = "Edit Event: " + Model.Title;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <h1 class="mb-4 fw-bold text-dark">
+                <i class="bi bi-pencil-square me-2 text-primary"></i>Edit Event Details
+            </h1>
+            <p class="lead text-muted mb-3">
+                Updating **@Model.Title**. Please review all sections before saving.
+            </p>
+
+            <div class="mb-5">
+                @if (Model.IsPublished)
+                {
+                    <span class="badge bg-success py-2 px-3 fs-6">
+                        <i class="bi bi-broadcast-pin me-2"></i>Currently Published
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark py-2 px-3 fs-6">
+                        <i class="bi bi-archive-fill me-2"></i>Currently a Draft
+                    </span>
+                }
+            </div>
+
+            <hr class="mb-5" />
+
+            <form asp-action="Edit" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <input type="hidden" asp-for="CreatedAt" />
+                <input type="hidden" asp-for="UpdatedAt" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="mb-3 text-secondary"><i class="bi bi-info-circle me-2"></i>Basic Information</h4>
+                        <div class="card p-4 mb-4 shadow-sm">
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Title" class="form-control" placeholder="Event Name" required />
+                                <label asp-for="Title">Event Title</label>
+                                <span asp-validation-for="Title" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Category" class="form-control" placeholder="Music, Sport, Art, etc." />
+                                <label asp-for="Category">Category</label>
+                                <span asp-validation-for="Category" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Organizer" class="form-control" placeholder="Organizer Name/Company" />
+                                <label asp-for="Organizer">Organizer</label>
+                                <span asp-validation-for="Organizer" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4 class="mb-3 text-secondary"><i class="bi bi-pin-map me-2"></i>Date & Location</h4>
+                        <div class="card p-4 mb-4 shadow-sm">
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="EventDate" class="form-control" type="datetime-local" />
+                                <label asp-for="EventDate">Date & Time</label>
+                                <span asp-validation-for="EventDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Location" class="form-control" placeholder="Venue Address or City" required />
+                                <label asp-for="Location">Location</label>
+                                <span asp-validation-for="Location" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-3 text-secondary"><i class="bi bi-cash-stack me-2"></i>Pricing & Inventory</h4>
+                        <div class="card p-4 mb-4 shadow-sm">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" placeholder="Price" />
+                                        <label asp-for="Price">Ticket Price ($)</label>
+                                        <span asp-validation-for="Price" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="AvailableTickets" class="form-control" type="number" min="1" placeholder="Tickets" required />
+                                        <label asp-for="AvailableTickets">Available Tickets</label>
+                                        <span asp-validation-for="AvailableTickets" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check form-switch mb-3 mt-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="IsPublishedSwitch" asp-for="IsPublished">
+                                <label class="form-check-label" for="IsPublishedSwitch">
+                                    Publish Event
+                                    <small class="text-muted d-block">Make the event visible to the public.</small>
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" role="switch" id="IsActiveSwitch" asp-for="IsActive">
+                                <label class="form-check-label" for="IsActiveSwitch">
+                                    Event Is Active (Enable ticket sales)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="d-flex justify-content-between align-items-center mt-5">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-arrow-left me-2"></i>Cancel & Back to List
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg px-5 shadow-lg">
+                        <i class="bi bi-save me-2"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

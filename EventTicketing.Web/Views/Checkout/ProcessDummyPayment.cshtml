@@ -1,0 +1,30 @@
+﻿@model List<EventTicketing.Web.Models.ETicket>
+@{
+    ViewData["Title"] = "Order Confirmed - Your Tickets";
+}
+
+<h1>Thank You! Your Booking is Confirmed.</h1>
+<p class="lead">Your E-Tickets are ready. Please save them for entry.</p>
+
+@foreach (var ticket in Model)
+{
+    <div class="card mb-4 shadow-sm border-success">
+        <div class="card-body">
+            <h5 class="card-title text-success">E-TICKET #@ticket.TicketNumber</h5>
+            <div class="row">
+                <div class="col-8">
+                    <p><strong>Event:</strong> [Fetch Event Title Here]</p>
+                    <p><strong>Price Paid:</strong> @ticket.PricePaid.ToString("C")</p>
+                    <p><strong>Status:</strong> Valid for Entry</p>
+                </div>
+                <div class="col-4 text-end">
+                    @{
+                        // Generate the QR code data for the ticket number
+                        var qrCodeData = new EventTicketing.Web.Services.TicketService(null).GenerateQrCodeBase64(ticket.TicketNumber);
+                    }
+                    <img src="@qrCodeData" alt="QR Code for Ticket" style="width: 150px; height: 150px; border: 1px solid #ccc;" />
+                </div>
+            </div>
+        </div>
+    </div>
+}

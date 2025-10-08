@@ -1,0 +1,61 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+    ViewData["Title"] = "Organizer Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Organizer Dashboard</h2>
+
+    <div class="row justify-content-center">
+        <!-- Card 1: Event Management -->
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-body text-center">
+                    <h4 class="card-title mb-3">Event Management</h4>
+                    <p class="card-text">Manage your events easily using the actions below.</p>
+
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Events" asp-action="Create" class="btn btn-primary">Create Event</a>
+                        <a asp-controller="Events" asp-action="Index" class="btn btn-warning">Update Event</a>
+                        <a asp-controller="Events" asp-action="Index" class="btn btn-danger">Delete Event</a>
+                        <a asp-controller="Events" asp-action="Index" class="btn btn-success">View Events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Organizer Summary -->
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-body text-center">
+                    <h4 class="card-title mb-3">My Summary</h4>
+                    <p class="card-text">Overview of your profile and activities.</p>
+
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Users" asp-action="Details" asp-route-id="@ViewBag.UserId" class="btn btn-outline-primary">View Profile</a>
+                        <a asp-controller="Users" asp-action="Edit" asp-route-id="@ViewBag.UserId" class="btn btn-outline-secondary">Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Some quick styling -->
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+</style>

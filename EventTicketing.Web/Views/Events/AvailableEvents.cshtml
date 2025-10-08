@@ -1,0 +1,62 @@
+﻿@model List<EventTicketing.Web.Models.Event>
+@{
+    ViewData["Title"] = "Current Events";
+}
+
+<h1 class="mb-4">Explore Events</h1>
+<hr />
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info text-center">
+        There are no published events available right now. Check back later!
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var eventItem in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 event-tile">
+
+                    <img src="~/images/@(eventItem.Category).jpg"
+                         alt="@eventItem.Title"
+                         class="card-img-top"
+                         style="height: 180px; object-fit: cover;">
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-primary">@eventItem.Title</h5>
+
+                        <p class="card-text text-muted small mb-1">
+                            <i class="bi bi-geo-alt-fill me-1"></i> @eventItem.Location
+                        </p>
+
+                        <p class="card-text mb-3">
+                            <i class="bi bi-calendar-event me-1"></i>
+                            @eventItem.CreatedAt.ToString("dd MMM yyyy")
+                            at @eventItem.CreatedAt.ToShortTimeString()
+                        </p>
+
+                        <div class="mt-auto">
+                            <a asp-controller="Events" asp-action="EventDetails" asp-route-id="@eventItem.Id" asp-route-userId="@ViewBag.UserId" class="btn btn-outline-primary w-100">
+                                View Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    /* Optional Custom CSS for Tile Hover Effect */
+    .event-tile {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .event-tile:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+    }
+</style>

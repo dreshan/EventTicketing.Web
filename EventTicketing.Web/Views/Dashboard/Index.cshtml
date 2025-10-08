@@ -1,0 +1,54 @@
+﻿@model IEnumerable<EventTicketing.Web.Models.Event>
+
+@{
+    ViewData["Title"] = "Welcome to StarEvents! Find Your Next Show.";
+}
+
+<div class="hero-section text-center p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-4">Book Your Next Live Event!</h1>
+    <p class="lead">Concerts, Theatre, and Cultural Events across Sri Lanka.</p>
+    @await Html.PartialAsync("_SearchFormPartial")
+</div>
+
+<h2>Upcoming & Available Events</h2>
+
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm event-card">
+                    <img src="~/images/@(item.Category).jpg" class="card-img-top" alt="Event Image" style="height: 180px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">@item.Title</h5>
+                        <p class="card-text">
+                            <i class="bi bi-calendar-event"></i> @item.EventDate.ToString("dd MMM yyyy") at @item.EventDate.ToString("hh\\:mm")<br />
+                            <i class="bi bi-geo-alt"></i> @item.Location
+                        </p>
+                        @{
+                            // Display the lowest starting price
+                            var lowestPrice = item.TicketTypes?.Min(t => t.Price);
+                        }
+                        @if (lowestPrice.HasValue)
+                        {
+                            <p class="card-text text-success fw-bold">Tickets from: LKR @lowestPrice.Value.ToString("N2")</p>
+                        }
+                    </div>
+                    <div class="card-footer bg-transparent border-top">
+                        <a asp-controller="Events" asp-action="Details" asp-route-id="@item.Id" class="btn btn-warning w-100">
+                            View & Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="text-center mt-4">
+        <a asp-controller="Events" asp-action="Index" class="btn btn-outline-secondary btn-lg">View All Events</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">No new events are currently scheduled. Check back soon!</div>
+}

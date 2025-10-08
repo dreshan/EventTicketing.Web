@@ -1,0 +1,38 @@
+﻿@model EventTicketing.Web.Models.BookingConfirmationViewModel
+@{
+    ViewData["Title"] = "Confirm Booking";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-lg p-5">
+            <h2 class="text-center text-primary mb-4">Finalize Your Booking</h2>
+
+            <p class="lead">You are about to book the following tickets:</p>
+
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item"><strong>Event:</strong> @Model.EventTitle</li>
+                <li class="list-group-item"><strong>Tickets:</strong> @Model.Quantity</li>
+                <li class="list-group-item"><strong>Order ID:</strong> @Model.Order.OrderID</li>
+                <li class="list-group-item bg-light">
+                    <h4>Total Due: <span class="float-end">@Model.Order.TotalAmount.ToString("C")</span></h4>
+                </li>
+            </ul>
+
+            <div class="alert alert-warning">
+                By clicking "Proceed to Payment," you confirm this order and agree to our terms.
+            </div>
+
+            <a asp-controller="Checkout"
+               asp-action="ProcessPayment"
+               asp-route-orderId="@Model.Order.OrderID"
+               class="btn btn-success btn-lg w-100">
+                Proceed to Payment →
+            </a>
+
+            <p class="text-center mt-3">
+                <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.Order.OrderID">Cancel and Edit Order</a>
+            </p>
+        </div>
+    </div>
+</div>

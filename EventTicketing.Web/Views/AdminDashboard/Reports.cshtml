@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container mt-4">
+    <h2>Generate & Download Reports</h2>
+    <hr />
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4>User Report</h4>
+                    <p>Download all registered users with their roles and emails.</p>
+                    <form asp-action="DownloadUserReport" method="post">
+                        <button type="submit" class="btn btn-primary">Download Excel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4>Sales Report</h4>
+                    <p>Download all completed orders and payment details.</p>
+                    <form asp-action="DownloadSalesReport" method="post">
+                        <button type="submit" class="btn btn-success">Download Excel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
