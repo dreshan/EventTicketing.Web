@@ -142,11 +142,24 @@ namespace EventTicketing.Web.Controllers
         public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
             var @event = await _context.Event.FindAsync(id);
-            if (@event != null)
+
+            if (@event == null)
             {
-                _context.Event.Remove(@event);
+                return NotFound();
             }
 
+            // Check if there are any orders associated with this event.
+            // If so, do not delete and provide a message to the user.
+            bool hasOrders = await _context.Orders
+                .AnyAsync(o => o.Event != null && o.Event.Id == id);
+
+            if (hasOrders)
+            {
+                TempData["ErrorMessage"] = "Event cannot be deleted because there are existing orders associated with it.";
+                return RedirectToAction(nameof(Delete), new { id });
+            }
+
+            _context.Event.Remove(@event);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
