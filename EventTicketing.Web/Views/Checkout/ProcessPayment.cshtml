@@ -1,121 +1,168 @@
 ﻿@model EventTicketing.Web.Models.PaymentDetailsViewModel
 
 @{
-    ViewData["Title"] = "Payment";
+    ViewData["Title"] = "Secure Payment";
 }
 
 <div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-7 col-md-9">
-            
-            <div class="text-center mb-5">
-                <h2 class="fw-bold text-dark">Complete Your Order</h2>
-                <h1 class="display-4 fw-bold text-success">
-                    <i class="bi bi-cart-check me-2"></i> @Model.TotalAmount.ToString("C")
-                </h1>
-                <p class="text-muted">Payment required for Order #<span class="fw-bold">@Model.OrderId</span></p>
-            </div>
+    <div class="d-flex justify-content-between align-items-center mb-4 offset-lg-2 col-lg-8 px-0">
+        <a href="javascript:history.back()" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Review Order
+        </a>
+        <a asp-controller="CustomerDashboard" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+        </a>
+    </div>
 
-            <div class="card shadow-lg p-4 p-md-5">
-                <div class="card-body">
-                    
-                    <h4 class="card-title mb-4 border-bottom pb-2">Credit Card Details</h4>
-                    
-                    <div class="text-center mb-4">
-                        <img src="/images/card_logos.png" alt="Accepted Payment Methods: Visa, MasterCard, Amex, Discover" class="img-fluid" style="max-height: 30px;" />
-                        <span class="small text-muted d-block mt-2">Secure payment powered by SSL encryption <i class="bi bi-lock-fill text-success"></i></span>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+
+                    <div class="col-md-4 bg-primary text-white p-4 p-md-5">
+                        <h5 class="text-uppercase opacity-75 small fw-bold mb-4">Payment Summary</h5>
+                        <div class="mb-5">
+                            <span class="display-6 fw-bold">@Model.TotalAmount.ToString("C")</span>
+                            <p class="small opacity-75 mt-2">Order ID: #@Model.OrderId</p>
+                        </div>
+
+                        <div class="mt-auto pt-5">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-shield-lock-fill fs-3 me-3"></i>
+                                <span class="small lh-sm">Encrypted <br>Secure Payment</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-patch-check-fill fs-3 me-3"></i>
+                                <span class="small lh-sm">Instant Ticket <br>Delivery</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <form asp-controller="Checkout" asp-action="CompletePayment" method="post">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-
-                        <input type="hidden" asp-for="OrderId" />
-                        <input type="hidden" asp-for="TotalAmount" />
-
-                        <div class="form-floating mb-3">
-                            <input asp-for="CardNumber" class="form-control" placeholder="Card Number" type="tel" 
-                                   data-mask="0000 0000 0000 0000" required />
-                            <label asp-for="CardNumber">Card Number</label>
-                            <span asp-validation-for="CardNumber" class="text-danger small"></span>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-7">
-                                <h6 class="text-muted mb-2 small">Expiration Date</h6>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="form-floating mb-3">
-                                            <select asp-for="ExpiryMonth" class="form-select" required>
-                                                <option value="">Month</option>
-                                                @for (int i = 1; i <= 12; i++)
-                                                {
-                                                    <option value="@i.ToString("D2")">@i.ToString("D2")</option>
-                                                }
-                                            </select>
-                                            <label>Month</label>
-                                            <span asp-validation-for="ExpiryMonth" class="text-danger small"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="form-floating mb-3">
-                                            <select asp-for="ExpiryYear" class="form-select" required>
-                                                <option value="">Year</option>
-                                                @for (int i = DateTime.Now.Year; i <= DateTime.Now.Year + 10; i++)
-                                                {
-                                                    <option value="@i">@i</option>
-                                                }
-                                            </select>
-                                            <label>Year</label>
-                                            <span asp-validation-for="ExpiryYear" class="text-danger small"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-5">
-                                <h6 class="text-muted mb-2 small">CVV/CVC <i class="bi bi-patch-question-fill text-info ms-1" data-bs-toggle="tooltip" title="3 or 4-digit security code on the back of your card."></i></h6>
-                                <div class="form-floating mb-3">
-                                    <input asp-for="CVV" class="form-control" placeholder="CVV" type="password" maxlength="4" required />
-                                    <label asp-for="CVV">CVV</label>
-                                    <span asp-validation-for="CVV" class="text-danger small"></span>
-                                </div>
+                    <div class="col-md-8 bg-white p-4 p-md-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Card Details</h4>
+                            <div class="text-primary fs-4">
+                                <i class="bi bi-credit-card-2-front"></i>
                             </div>
                         </div>
 
-                        <div class="form-floating mb-3">
-                            <select asp-for="CardType" class="form-select" required>
-                                <option value="">Select a Card Type</option>
-                                <option value="Visa">Visa</option>
-                                <option value="MasterCard">MasterCard</option>
-                                <option value="AmericanExpress">American Express</option>
-                                <option value="Discover">Discover</option>
-                            </select>
-                            <label asp-for="CardType">Card Type</label>
-                            <span asp-validation-for="CardType" class="text-danger small"></span>
-                        </div>
-                        
-                        <div class="form-check mb-4">
-                            <input asp-for="SaveCard" class="form-check-input" type="checkbox" id="saveCardCheck" />
-                            <label class="form-check-label" for="saveCardCheck"> 
-                                Save this card for future purchases
-                            </label>
+                        <div class="mb-4 d-flex gap-2 text-muted opacity-50">
+                            <i class="bi bi-credit-card-2-back fs-5"></i>
+                            <span class="small fw-bold">VISA / MASTERCARD / AMEX</span>
                         </div>
 
-                        <button type="submit" class="btn btn-success btn-lg w-100 shadow-sm fw-bold">
-                            <i class="bi bi-lock-fill me-2"></i> Pay @Model.TotalAmount.ToString("C") Now
-                        </button>
-                    </form>
+                        <form asp-controller="Checkout" asp-action="CompletePayment" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <input type="hidden" asp-for="OrderId" />
+                            <input type="hidden" asp-for="TotalAmount" />
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="CardNumber" class="form-control" placeholder="0000 0000 0000 0000" type="tel" required />
+                                <label asp-for="CardNumber"><i class="bi bi-hash me-1"></i>Card Number</label>
+                                <span asp-validation-for="CardNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <select asp-for="ExpiryMonth" class="form-select" required>
+                                            <option value="">MM</option>
+                                            @for (int i = 1; i <= 12; i++)
+                                            {
+                                                <option value="@i.ToString("D2")">@i.ToString("D2")</option>
+                                            }
+                                        </select>
+                                        <label>Month</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <select asp-for="ExpiryYear" class="form-select" required>
+                                            <option value="">YY</option>
+                                            @for (int i = DateTime.Now.Year; i <= DateTime.Now.Year + 10; i++)
+                                            {
+                                                <option value="@i">@i</option>
+                                            }
+                                        </select>
+                                        <label>Year</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="CVV" class="form-control" placeholder="CVV" type="password" maxlength="4" required />
+                                        <label asp-for="CVV">CVV</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <select asp-for="CardType" class="form-select" required>
+                                            <option value="">Network</option>
+                                            <option value="Visa">Visa</option>
+                                            <option value="MasterCard">MasterCard</option>
+                                            <option value="Amex">Amex</option>
+                                        </select>
+                                        <label asp-for="CardType">Type</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check form-switch mb-4 mt-2">
+                                <input asp-for="SaveCard" class="form-check-input" type="checkbox" id="saveCardCheck" />
+                                <label class="form-check-label small text-muted" for="saveCardCheck">Save card for future events</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 rounded-3 fw-bold shadow-sm">
+                                <i class="bi bi-lock-fill me-2"></i> Pay @Model.TotalAmount.ToString("C")
+                            </button>
+
+                            <p class="text-center text-muted small mt-3 mb-0">
+                                <i class="bi bi-shield-check me-1 text-success"></i> Your data is processed by a secure gateway
+                            </p>
+                        </form>
+                    </div>
                 </div>
             </div>
-            
-            <script>
-                // Initialize Bootstrap tooltips
-                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                    return new bootstrap.Tooltip(tooltipTriggerEl)
-                })
-            </script>
-
-            </div>
+        </div>
     </div>
 </div>
+
+<style>
+    body {
+        background-color: #f0f2f5;
+    }
+
+    .card {
+        border-radius: 1.25rem !important;
+    }
+
+    .rounded-4 {
+        border-radius: 1.25rem !important;
+    }
+
+    .form-control, .form-select {
+        border-radius: 0.75rem;
+        border: 1px solid #dee2e6;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.1);
+        }
+
+    .bg-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%) !important;
+    }
+
+    .btn-primary {
+        background-color: #4f46e5;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+</style>

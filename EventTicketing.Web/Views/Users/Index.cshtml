@@ -4,86 +4,180 @@
     ViewData["Title"] = "User Management";
 }
 
-<div class="container-fluid py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fw-bold text-dark">
-            <i class="bi bi-people-fill me-2 text-primary"></i>User Management
-        </h1>
-        <a asp-action="Create" asp-route-IsAdminCreate="true" class="btn btn-success btn-lg shadow-sm">
-            <i class="bi bi-person-plus-fill me-2"></i>Create New User
-        </a>
-        <a asp-controller="AdminDashboard" asp-action="Index" class="btn btn-success btn-lg shadow-sm">
-            <i class="bi bi-person-plus-fill me-2"></i>Back to Dashboard
-        </a>
+<div class="container-fluid py-4 px-lg-5" style="background-color: #f8f9fa; min-height: 100vh;">
+
+    <div class="d-md-flex justify-content-between align-items-center mb-5">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small mb-2">
+                    <li class="breadcrumb-item"><a asp-controller="AdminDashboard" asp-action="Index" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active">User Directory</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-dark h2 mb-1">User Management</h1>
+            <p class="text-muted mb-0">Manage permissions, roles, and account statuses for all users.</p>
+        </div>
+        
     </div>
 
-    @* --- Responsive and Enhanced User Table --- *@
-    <div class="table-responsive">
-        <table class="table table-hover table-striped align-middle shadow-sm">
-            <thead class="table-dark">
-                <tr>
-                    <th style="width: 25%;">
-                        <i class="bi bi-person me-1"></i> User
-                    </th>
-                    <th>
-                        <i class="bi bi-envelope me-1"></i> @Html.DisplayNameFor(model => model.Email)
-                    </th>
-                    <th class="text-center">
-                        <i class="bi bi-shield-lock me-1"></i> @Html.DisplayNameFor(model => model.Role)
-                    </th>
-                    <th class="text-center">
-                        <i class="bi bi-activity me-1"></i> Status
-                    </th>
-                    <th>
-                        <i class="bi bi-calendar me-1"></i> @Html.DisplayNameFor(model => model.CreatedAt)
-                    </th>
-                    <th class="text-center" style="width: 15%;">
-                        Actions
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-white p-3">
+                <div class="small text-muted text-uppercase fw-bold">Total Directory</div>
+                <div class="h4 fw-bold mb-0">@Model.Count() <span class="small fw-normal text-muted">Users</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-white p-3 border-start border-danger border-4">
+                <div class="small text-muted text-uppercase fw-bold">Admins</div>
+                <div class="h4 fw-bold mb-0">@Model.Count(u => u.Role == "Admin")</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-white p-3 border-start border-success border-4">
+                <div class="small text-muted text-uppercase fw-bold">Active Accounts</div>
+                <div class="h4 fw-bold mb-0">@Model.Count(u => u.isActive)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-0 py-3">
+            <div class="row align-items-center">
+                <div class="col">
+                    <div class="input-group input-group-sm" style="max-width: 300px;">
+                        <span class="input-group-text bg-light border-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" id="userSearch" class="form-control bg-light border-0" placeholder="Search users...">
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-light btn-sm border rounded-pill"><i class="bi bi-filter me-1"></i>Filter</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="userTable">
+                <thead class="bg-light text-muted small text-uppercase fw-bold">
                     <tr>
-                        <td>
-                            <div class="fw-bold">@Html.DisplayFor(modelItem => item.FirstName) @Html.DisplayFor(modelItem => item.LastName)</div>
-                            <div class="small text-muted">(@Html.DisplayFor(modelItem => item.Username))</div>
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.Email)
-                        </td>
-                        <td class="text-center">
-                            <span class="badge 
-                                @(item.Role == "Admin" ? "bg-danger" : 
-                                  (item.Role == "Organizer" ? "bg-primary" : "bg-info text-dark"))">
-                                @Html.DisplayFor(modelItem => item.Role)
-                            </span>
-                        </td>
-                        <td class="text-center">
-                            <span class="badge @(item.isActive ? "bg-success" : "bg-secondary")">
-                                @(item.isActive ? "Active" : "Inactive")
-                            </span>
-                        </td>
-                        <td>
-                            @item.CreatedAt.ToString("MMM dd, yyyy")
-                        </td>
-                        <td class="text-center">
-                            <div class="btn-group btn-group-sm" role="group">
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning" title="Edit User">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info" title="View Details">
-                                    <i class="bi bi-eye"></i>
-                                </a>
-                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" title="Delete User">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </div>
-                        </td>
+                        <th class="ps-4 py-3">User Details</th>
+                        <th class="py-3">Role</th>
+                        <th class="py-3 text-center">Status</th>
+                        <th class="py-3">Created On</th>
+                        <th class="py-3 text-end pe-4">Manage</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-sm rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold me-3" style="width: 40px; height: 40px;">
+                                        @item.FirstName.Substring(0, 1)@item.LastName.Substring(0, 1)
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark">@item.FirstName @item.LastName</div>
+                                        <div class="small text-muted">@item.Email</div>
+                                        <div class="extra-small text-muted opacity-50">@@@item.Username</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var roleClass = item.Role switch
+                                    {
+                                        "Admin" => "text-danger bg-danger-subtle border-danger",
+                                        "Organizer" => "text-primary bg-primary-subtle border-primary",
+                                        _ => "text-info bg-info-subtle border-info"
+                                    };
+                                }
+                                <span class="badge border rounded-pill px-3 py-2 @roleClass" style="font-size: 0.75rem;">
+                                    @item.Role
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                @if (item.isActive)
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary rounded-pill px-3 py-1">
+                                        Offline
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-muted small">
+                                @item.CreatedAt.ToString("MMM dd, yyyy")
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-pill border shadow-sm px-3" type="button" data-bs-toggle="dropdown">
+                                        Action <i class="bi bi-chevron-down ms-1 small"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+                                        <li><a class="dropdown-item py-2" asp-action="Details" asp-route-id="@item.Id"><i class="bi bi-eye me-2 text-info"></i>Full Profile</a></li>
+                                        <li><a class="dropdown-item py-2" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square me-2 text-warning"></i>Edit Access</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item py-2 text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash3 me-2"></i>Revoke Access</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+<style>
+    .bg-primary-subtle {
+        background-color: #e0e7ff !important;
+    }
+
+    .bg-danger-subtle {
+        background-color: #fee2e2 !important;
+    }
+
+    .bg-success-subtle {
+        background-color: #dcfce7 !important;
+    }
+
+    .bg-info-subtle {
+        background-color: #e0f2fe !important;
+    }
+
+    .extra-small {
+        font-size: 0.7rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #fbfcfe !important;
+        transition: 0.2s;
+    }
+
+    .avatar-sm {
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Real-time Search Logic
+        document.getElementById('userSearch').addEventListener('keyup', function() {
+            let value = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#userTable tbody tr');
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().indexOf(value) > -1 ? '' : 'none';
+            });
+        });
+    </script>
+}

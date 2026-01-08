@@ -3,36 +3,109 @@
     ViewData["Title"] = "Confirm Booking";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <div class="card shadow-lg p-5">
-            <h2 class="text-center text-primary mb-4">Finalize Your Booking</h2>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="javascript:history.back()" class="text-muted text-decoration-none">
+            <i class="bi bi-chevron-left"></i> Back to Event
+        </a>
+        <a asp-controller="CustomerDashboard" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+        </a>
+    </div>
 
-            <p class="lead">You are about to book the following tickets:</p>
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-white border-0 pt-4 pb-0 text-center">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-shield-check-fill display-4"></i>
+                    </div>
+                    <h2 class="fw-bold">Confirm Your Order</h2>
+                    <p class="text-muted">Please review your booking details before payment.</p>
+                </div>
 
-            <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item"><strong>Event:</strong> @Model.EventTitle</li>
-                <li class="list-group-item"><strong>Tickets:</strong> @Model.Quantity</li>
-                <li class="list-group-item"><strong>Order ID:</strong> @Model.Order.OrderID</li>
-                <li class="list-group-item bg-light">
-                    <h4>Total Due: <span class="float-end">@Model.Order.TotalAmount.ToString("C")</span></h4>
-                </li>
-            </ul>
+                <div class="card-body p-4 p-md-5">
+                    <div class="bg-light rounded-3 p-3 mb-4 border-start border-primary border-4">
+                        <small class="text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">Event Name</small>
+                        <h5 class="fw-bold mb-0">@Model.EventTitle</h5>
+                    </div>
 
-            <div class="alert alert-warning">
-                By clicking "Proceed to Payment," you confirm this order and agree to our terms.
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Order ID:</span>
+                            <span class="fw-semibold">#@Model.Order.OrderID</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Ticket Quantity:</span>
+                            <span class="fw-semibold">@Model.Quantity x Tickets</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Booking Fee:</span>
+                            <span class="text-success fw-semibold">FREE</span>
+                        </div>
+                        <hr class="my-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 fw-bold mb-0">Total Due:</span>
+                            <span class="h3 fw-bold text-primary mb-0">@Model.Order.TotalAmount.ToString("C")</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info border-0 bg-info-subtle small mb-4">
+                        <div class="d-flex">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            <div>
+                                By clicking the button below, you agree to our <strong>Terms of Service</strong>. Your tickets will be generated instantly after payment.
+                            </div>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Checkout"
+                       asp-action="ProcessPayment"
+                       asp-route-orderId="@Model.Order.OrderID"
+                       class="btn btn-primary btn-lg w-100 py-3 rounded-pill fw-bold shadow">
+                        Proceed to Secure Payment <i class="bi bi-lock-fill ms-2"></i>
+                    </a>
+
+                    <div class="text-center mt-4">
+                        <a asp-controller="CustomerDashboard" asp-action="Index" class="text-muted small text-decoration-none">
+                            Cancel and Return to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light border-0 py-3 text-center">
+                    <div class="d-flex justify-content-center gap-3 opacity-50">
+                        <i class="bi bi-credit-card-2-front fs-4"></i>
+                        <i class="bi bi-paypal fs-4"></i>
+                        <i class="bi bi-wallet2 fs-4"></i>
+                    </div>
+                </div>
             </div>
-
-            <a asp-controller="Checkout"
-               asp-action="ProcessPayment"
-               asp-route-orderId="@Model.Order.OrderID"
-               class="btn btn-success btn-lg w-100">
-                Proceed to Payment →
-            </a>
-
-            <p class="text-center mt-3">
-                <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.Order.OrderID">Cancel and Edit Order</a>
-            </p>
         </div>
     </div>
 </div>
+
+<style>
+    body {
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+    }
+
+    .card {
+        border-radius: 20px;
+    }
+
+    .btn-primary {
+        background-color: #4f46e5;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+
+    .bg-info-subtle {
+        background-color: #e0f2fe;
+        color: #0369a1;
+    }
+</style>

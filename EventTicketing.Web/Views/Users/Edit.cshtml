@@ -1,87 +1,150 @@
 ﻿@model EventTicketing.Web.Models.User
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Profile";
 }
 
-<h1>Edit</h1>
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8 offset-md-2 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-1">Account Settings</h2>
+                <p class="text-muted">Update your personal information and account preferences.</p>
+            </div>
 
-<h4>User</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+            @* Dynamic Back Button based on Role *@
+            <div>
+                @if (Model?.Role == "Organizer")
+                {
+                    <a asp-controller="OrganizerDashboard" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1"></i> Dashboard
+                    </a>
+                }
+                else if (Model?.Role == "Admin")
+                {
+                    <a asp-controller="AdminDashboard" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1"></i> Dashboard
+                    </a>
+                }
+                else if (Model?.Role == "Customer")
+                {
+                    <a asp-controller="CustomerDashboard" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1"></i> Dashboard
+                    </a>
+                }
             </div>
-            <div class="form-group">
-                <label asp-for="Username" class="control-label"></label>
-                <input asp-for="Username" class="form-control" />
-                <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <h5 class="mb-4 text-primary fw-bold"><i class="bi bi-person-badge me-2"></i>Personal Details</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold small">First Name</label>
+                                <input asp-for="FirstName" class="form-control rounded-3" placeholder="Enter first name" />
+                                <span asp-validation-for="FirstName" class="text-danger x-small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label fw-semibold small">Last Name</label>
+                                <input asp-for="LastName" class="form-control rounded-3" placeholder="Enter last name" />
+                                <span asp-validation-for="LastName" class="text-danger x-small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-25">
+
+                        <h5 class="mb-4 text-primary fw-bold"><i class="bi bi-shield-lock me-2"></i>Account Security</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Username" class="form-label fw-semibold small">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-at"></i></span>
+                                    <input asp-for="Username" class="form-control border-start-0 rounded-end-3" />
+                                </div>
+                                <span asp-validation-for="Username" class="text-danger x-small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold small">Email Address</label>
+                                <input asp-for="Email" class="form-control rounded-3" type="email" />
+                                <span asp-validation-for="Email" class="text-danger x-small"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <label asp-for="Password" class="form-label fw-semibold small">Password</label>
+                                <input asp-for="Password" class="form-control rounded-3" type="password" placeholder="••••••••" />
+                                <span asp-validation-for="Password" class="text-danger x-small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-25">
+
+                        <div class="row g-3 mb-4 bg-light p-3 rounded-3">
+                            <div class="col-md-4">
+                                <label asp-for="Role" class="form-label fw-semibold small text-muted">User Role</label>
+                                <input asp-for="Role" class="form-control-plaintext fw-bold ps-1" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="CreatedAt" class="form-label fw-semibold small text-muted">Member Since</label>
+                                <input asp-for="CreatedAt" class="form-control-plaintext fw-bold ps-1" readonly />
+                            </div>
+                            <div class="col-md-4 d-flex align-items-center">
+                                <div class="form-check form-switch mt-3">
+                                    <input class="form-check-input" type="checkbox" asp-for="isActive" id="statusSwitch">
+                                    <label class="form-check-label fw-semibold small" for="statusSwitch">Account Active</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary py-3 fw-bold rounded-3 shadow-sm transition-all">
+                                <i class="bi bi-check2-circle me-2"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Password" class="control-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Role" class="control-label"></label>
-                <input asp-for="Role" class="form-control" />
-                <span asp-validation-for="Role" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CreatedAt" class="control-label"></label>
-                <input asp-for="CreatedAt" class="form-control" />
-                <span asp-validation-for="CreatedAt" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="isActive" /> @Html.DisplayNameFor(model => model.isActive)
-                </label>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    @if (Model?.Role == "Organizer")
-    {
-        <a asp-controller="OrganizerDashboard"
-           asp-action="Index">Back to Dashboard</a>
-    } else if (Model?.Role == "Admin")
-    {
-        <a asp-controller="AdminDashboard"
-           asp-action="Index">Back to Dashboard</a>
-    } else if (Model?.Role == "Customer")
-    {
-        <a asp-controller="CustomerDashboard"
-           asp-action="Index">Back to Dashboard</a>
-    }
-    else
-    {
-        <a asp-controller="Account"
-           asp-action="Login">Back to Login</a>
+<style>
+    body {
+        background-color: #f8f9fa;
     }
 
-</div>
+    .x-small {
+        font-size: 0.75rem;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+    }
+
+    .transition-all {
+        transition: all 0.2s;
+    }
+
+        .transition-all:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+    /* Rounded corners for the switch */
+    .form-check-input:checked {
+        background-color: #198754;
+        border-color: #198754;
+    }
+</style>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

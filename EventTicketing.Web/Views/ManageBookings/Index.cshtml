@@ -1,0 +1,58 @@
+﻿@using EventTicketing.Web.Models
+@model IEnumerable<OrderWithEventViewModel>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Bookings</h2>
+        <a href="/CustomerDashboard/Index" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <table class="table table-hover shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Event</th>
+                <th>Order Date</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@item.EventName</strong><br />
+                        <small class="text-muted"><i class="bi bi-geo-alt"></i> @item.Venue</small>
+                    </td>
+                    <td>@item.OrderDate.ToShortDateString()</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                    <td>
+                        @item.Quantity
+                        <br />
+                        <small class="text-info">(@item.AvailableTickets left in stock)</small>
+                    </td>
+                    <td class="fw-bold">@item.TotalPrice.ToString("C")</td>
+                    <td>
+                        <span class="badge @(item.Status == "Paid" ? "bg-success" : (item.Status == "Cancelled" ? "bg-secondary" : "bg-danger"))">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td>
+                        @if (item.Status != "Cancelled")
+                        {
+                            <div class="d-flex gap-2">
+                                <form asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel this booking? All tickets will be released back to stock.');">
+                                    <input type="hidden" name="orderId" value="@item.OrderId" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                </form>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

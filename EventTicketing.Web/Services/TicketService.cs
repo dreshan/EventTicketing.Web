@@ -3,7 +3,7 @@ using QRCoder;
 
 namespace EventTicketing.Web.Services
 {
-    public class TicketService
+    public class TicketService : ITicketService
     {
         private readonly ApplicationDbContext _dbContext;
 

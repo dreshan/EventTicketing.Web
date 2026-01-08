@@ -1,54 +1,134 @@
 ﻿@model EventTicketing.Web.Models.EventDetailsViewModel
 @{
-    ViewData["Title"] = @Model.Event.Title;
+    ViewData["Title"] = Model.Event.Title;
 }
 
-<div class="row">
-    <div class="col-lg-8">
-        <h1>@Model.Event.Title</h1>
-        <p class="lead text-muted">@Model.Event.Location</p>
-
-        <hr />
-
-        <h3>About the Event</h3>
-        <p>@Model.Event.Description</p>
-
-        <div class="mb-4">
-            <strong>Date:</strong> @Model.Event.EventDate.ToString("dd MMMM yyyy") <br />
-            <strong>Time:</strong> @Model.Event.EventDate.ToShortTimeString() <br />
-            <strong>Category:</strong> @Model.Event.Category
-        </div>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a asp-controller="Events" asp-action="AvailableEvents" class="btn btn-link text-decoration-none p-0 text-muted">
+            <i class="bi bi-arrow-left me-1"></i> Back to Events list
+        </a>
+        <a asp-controller="CustomerDashboard" asp-action="Index" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">
+            <i class="bi bi-grid-fill me-2"></i>My Dashboard
+        </a>
     </div>
 
-    <div class="col-lg-4">
-        <div class="card shadow-sm p-4 sticky-top" style="top: 20px;">
-            <h4 class="card-title text-center mb-4">Book Your Tickets</h4>
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="mb-4">
+                <span class="badge bg-primary text-uppercase px-3 mb-2">@Model.Event.Category</span>
+                <h1 class="display-4 fw-bold">@Model.Event.Title</h1>
+                <p class="fs-5 text-muted"><i class="bi bi-geo-alt me-2"></i>@Model.Event.Location</p>
+            </div>
 
-            <p class="text-center fw-bold">Price per Ticket: @Model.TicketPrice.ToString("C")</p>
+            <hr class="my-4" />
 
-            <form asp-controller="Events" asp-action="ConfirmBooking" method="post">
-                @Html.AntiForgeryToken()
+            <div class="row mb-5 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border rounded bg-white">
+                        <small class="text-muted d-block mb-1 text-uppercase">Month</small>
+                        <span class="fw-bold fs-5">@Model.Event.EventDate.ToString("MMM")</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border rounded bg-white">
+                        <small class="text-muted d-block mb-1 text-uppercase">Day</small>
+                        <span class="fw-bold fs-5">@Model.Event.EventDate.ToString("dd")</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border rounded bg-white">
+                        <small class="text-muted d-block mb-1 text-uppercase">Year</small>
+                        <span class="fw-bold fs-5">@Model.Event.EventDate.ToString("yyyy")</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border rounded bg-white">
+                        <small class="text-muted d-block mb-1 text-uppercase">Time</small>
+                        <span class="fw-bold fs-5">@Model.Event.EventDate.ToShortTimeString()</span>
+                    </div>
+                </div>
+            </div>
 
-                <input type="hidden" asp-for="Event.Id" />
-                <input type="hidden" asp-for="TicketPrice" />
-                <input type="hidden" asp-for="CustomerID" />
+            <h4 class="fw-bold mb-3">Event Description</h4>
+            <div class="text-secondary fs-5 lh-base">
+                @Model.Event.Description
+            </div>
+        </div>
 
-                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 sticky-top rounded-4" style="top: 2rem;">
+                <h4 class="card-title fw-bold mb-4">Book Your Tickets</h4>
 
-                <div class="form-floating mb-4">
-                    <input asp-for="Quantity" type="number" class="form-control" placeholder="1" />
-                    <label asp-for="Quantity"></label>
-                    <span asp-validation-for="Quantity" class="text-danger small"></span>
+                <div class="mb-4 text-center">
+                    <div class="display-6 fw-bold text-primary">@Model.TicketPrice.ToString("C")</div>
+                    <small class="text-muted">per person</small>
                 </div>
 
-                <div class="alert alert-primary text-center">
-                    Estimated Total: <span id="total-amount">@((Model.Quantity * Model.TicketPrice).ToString("C"))</span>
-                </div>
+                <form asp-controller="Events" asp-action="ConfirmBooking" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Event.Id" />
+                    <input type="hidden" asp-for="TicketPrice" id="unitPrice" />
+                    <input type="hidden" asp-for="CustomerID" />
 
-                <button type="submit" class="btn btn-success btn-lg w-100">
-                    Proceed to Checkout
-                </button>
-            </form>
+                    <div class="mb-4">
+                        <label asp-for="Quantity" class="form-label fw-bold">Quantity</label>
+                        <input asp-for="Quantity" type="number" class="form-control form-control-lg text-center"
+                               id="ticketQty" min="1" max="10" value="1" />
+                        <span asp-validation-for="Quantity" class="text-danger small"></span>
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Total Payable</span>
+                            <span class="h4 mb-0 fw-bold text-dark" id="totalDisplay">@Model.TicketPrice.ToString("C")</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold shadow-sm">
+                        Proceed to Checkout <i class="bi bi-cart-check ms-2"></i>
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="small text-muted mb-0"><i class="bi bi-clock-history me-1"></i> Limited tickets available!</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .card {
+        border-radius: 1.25rem;
+    }
+
+    .display-4 {
+        letter-spacing: -1px;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const qtyInput = document.getElementById('ticketQty');
+            const totalDisplay = document.getElementById('totalDisplay');
+            const price = parseFloat('@Model.TicketPrice');
+
+            qtyInput.addEventListener('input', function () {
+                const qty = parseInt(this.value) || 0;
+                const total = qty * price;
+
+                // Formats as currency based on the environment locale
+                totalDisplay.innerText = total.toLocaleString('en-US', {
+                    style: 'currency',
+                    currency: 'LKR'
+                });
+            });
+        });
+    </script>
+}

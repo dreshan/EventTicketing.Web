@@ -23,11 +23,8 @@
             </div>
         </div>
         <div class="col-md-3 mb-3 mb-md-0">
-            <select class="form-select">
-                <option selected>Filter by Category</option>
-                <option>Music</option>
-                <option>Sports</option>
-                <option>Art & Culture</option>
+            <select name="Category" class="form-select" asp-items="ViewBag.CategoryList">
+                <option value="">-- All Categories --</option>
             </select>
         </div>
         <div class="col-md-3">

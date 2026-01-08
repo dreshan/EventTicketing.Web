@@ -60,6 +60,8 @@
                                 <input asp-for="Organizer" class="form-control" placeholder="Organizer Name/Company" />
                                 <label asp-for="Organizer">Organizer</label>
                                 <span asp-validation-for="Organizer" class="text-danger small"></span>
+
+                                <input type="hidden" id="OrganizerId" name="OrganizerId"/>
                             </div>
 
                             <div class="form-group mb-0">
@@ -142,4 +144,5 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
 }

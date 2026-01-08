@@ -20,6 +20,13 @@
                     You are about to permanently delete the event **"@Model.Title"**.
                     This action is **irreversible** and will remove all associated ticket data.
                 </p>
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @Html.Raw(System.Net.WebUtility.HtmlEncode(TempData["ErrorMessage"].ToString()))
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
             </div>
 
             <h4 class="mb-3 text-secondary">Event Details to be Deleted</h4>

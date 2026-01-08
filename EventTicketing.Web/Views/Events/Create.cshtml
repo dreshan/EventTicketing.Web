@@ -30,8 +30,13 @@
                             </div>
 
                             <div class="form-floating mb-3">
-                                <input asp-for="Category" class="form-control" placeholder="Music, Sport, Art, etc." />
-                                <label asp-for="Category">Category</label>
+                                <select asp-for="Category"
+                                        class="form-select"
+                                        asp-items="ViewBag.CategoryList"
+                                        required>
+                                    <option value="">-- Select a Category --</option>
+                                </select>
+                                <label asp-for="Category">Event Category</label>
                                 <span asp-validation-for="Category" class="text-danger small"></span>
                             </div>
 

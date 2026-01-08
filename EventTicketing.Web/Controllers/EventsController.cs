@@ -17,9 +17,33 @@ namespace EventTicketing.Web.Controllers
         }
 
         // GET: Events
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string SearchTerm, string Category)
         {
-            return View(await _context.Event.ToListAsync());
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var categories = new List<string>
+            {
+                "Music", "Sports", "Arts & Theatre", "Food & Drink",
+                "Business", "Cultural", "Other"
+            };
+
+            ViewBag.CategoryList = new SelectList(categories, Category);
+            ViewBag.CurrentSearch = SearchTerm;
+
+            IQueryable<Event> query = _context.Event.Where(e => e.OrganizerId.ToString() == userId);
+
+            if (!string.IsNullOrEmpty(SearchTerm))
+            {
+                query = query.Where(e => e.Title.Contains(SearchTerm) || e.Location.Contains(SearchTerm));
+            }
+
+            if (!string.IsNullOrEmpty(Category))
+            {
+                query = query.Where(e => e.Category == Category);
+            }
+
+            var events = await query.OrderByDescending(e => e.EventDate).ToListAsync();
+            return View(events);
         }
 
         public async Task<IActionResult> Details(Guid? id)
@@ -41,16 +65,24 @@ namespace EventTicketing.Web.Controllers
 
         public IActionResult Create()
         {
+            // 1. Fetch Organizers from DB
             var organizers = _context.Users
-            .Where(u => u.Role == "Organizer")
-            .OrderBy(u => u.LastName)
-            .ToList();
+                .Where(u => u.Role == "Organizer")
+                .OrderBy(u => u.LastName)
+                .ToList();
 
-            ViewBag.OrganizerList = new SelectList(
-                items: organizers,
-                dataValueField: "Id",
-                dataTextField: "FirstName" 
-            );
+            // 2. Define Categories
+            var categories = new List<string>
+            {
+                "Music", "Sports", "Arts & Theatre", "Food & Drink",
+                "Business", "Cultural", "Other"
+            };
+
+            // 3. Set ViewBag.OrganizerList (Value is ID, Text is FirstName)
+            ViewBag.OrganizerList = new SelectList(organizers, "Id", "FirstName");
+
+            // 4. Set ViewBag.CategoryList (Since it's just a list of strings, it's simple)
+            ViewBag.CategoryList = new SelectList(categories);
 
             return View();
         }
@@ -148,8 +180,6 @@ namespace EventTicketing.Web.Controllers
                 return NotFound();
             }
 
-            // Check if there are any orders associated with this event.
-            // If so, do not delete and provide a message to the user.
             bool hasOrders = await _context.Orders
                 .AnyAsync(o => o.Event != null && o.Event.Id == id);
 
@@ -174,6 +204,17 @@ namespace EventTicketing.Web.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             ViewBag.UserId = userId;
+
+            var categories = new List<string>
+                {
+                    "Music", "Sports", "Arts & Theatre", "Food & Drink",
+                    "Business", "Cultural", "Other"
+                };
+
+            ViewBag.CategoryList = new SelectList(categories, Category);
+
+            ViewBag.CurrentSearchTerm = SearchTerm;
+            ViewBag.CurrentDate = Date?.ToString("yyyy-MM-dd");
 
             IQueryable<Event> query = _context.Event
                 .Include(e => e.TicketTypes)
@@ -289,5 +330,7 @@ namespace EventTicketing.Web.Controllers
 
             return View(confirmationModel);
         }
+
+
     }
 }

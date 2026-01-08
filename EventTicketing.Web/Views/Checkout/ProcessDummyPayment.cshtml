@@ -1,30 +1,128 @@
 ﻿@model List<EventTicketing.Web.Models.ETicket>
 @{
-    ViewData["Title"] = "Order Confirmed - Your Tickets";
+    ViewData["Title"] = "Booking Confirmed";
 }
 
-<h1>Thank You! Your Booking is Confirmed.</h1>
-<p class="lead">Your E-Tickets are ready. Please save them for entry.</p>
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <div class="display-1 text-success mb-3">
+            <i class="bi bi-check2-circle"></i>
+        </div>
+        <h1 class="fw-bold">Success! Your Booking is Confirmed.</h1>
+        <p class="lead text-muted">A confirmation email has been sent. Your digital tickets are ready below.</p>
 
-@foreach (var ticket in Model)
-{
-    <div class="card mb-4 shadow-sm border-success">
-        <div class="card-body">
-            <h5 class="card-title text-success">E-TICKET #@ticket.TicketNumber</h5>
-            <div class="row">
-                <div class="col-8">
-                    <p><strong>Event:</strong> [Fetch Event Title Here]</p>
-                    <p><strong>Price Paid:</strong> @ticket.PricePaid.ToString("C")</p>
-                    <p><strong>Status:</strong> Valid for Entry</p>
-                </div>
-                <div class="col-4 text-end">
-                    @{
-                        // Generate the QR code data for the ticket number
-                        var qrCodeData = new EventTicketing.Web.Services.TicketService(null).GenerateQrCodeBase64(ticket.TicketNumber);
-                    }
-                    <img src="@qrCodeData" alt="QR Code for Ticket" style="width: 150px; height: 150px; border: 1px solid #ccc;" />
-                </div>
-            </div>
+        <div class="mt-4">
+            <a asp-controller="CustomerDashboard" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">
+                <i class="bi bi-speedometer2 me-2"></i>Go to My Dashboard
+            </a>
+            <button onclick="window.print()" class="btn btn-dark rounded-pill px-4 ms-2">
+                <i class="bi bi-printer me-2"></i>Print Tickets
+                </a>
         </div>
     </div>
-}
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            @foreach (var ticket in Model)
+            {
+                <div class="ticket-container mb-5 shadow-lg d-flex flex-column flex-md-row rounded-4 overflow-hidden border">
+                    <div class="ticket-body flex-grow-1 p-4 bg-white position-relative">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill">
+                                VALID E-TICKET
+                            </span>
+                            <span class="text-muted small">Issued on: @DateTime.Now.ToString("dd MMM yyyy")</span>
+                        </div>
+
+                        <h3 class="fw-bold text-dark mb-1">E-TICKET #@ticket.TicketNumber</h3>
+                        <p class="text-primary fw-semibold fs-5 mb-4">Event Details to be verified at entry</p>
+
+                        <div class="row g-3">
+                            <div class="col-6 col-sm-4">
+                                <label class="text-muted d-block small text-uppercase fw-bold">Price Paid</label>
+                                <span class="fw-bold">@ticket.PricePaid.ToString("C")</span>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <label class="text-muted d-block small text-uppercase fw-bold">Status</label>
+                                <span class="text-success fw-bold">Active</span>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="text-muted d-block small text-uppercase fw-bold">Gate Entry</label>
+                                <span class="fw-bold">General Admission</span>
+                            </div>
+                        </div>
+
+                        <div class="perforation-dot top-dot d-none d-md-block"></div>
+                        <div class="perforation-dot bottom-dot d-none d-md-block"></div>
+                    </div>
+
+                    <div class="ticket-qr bg-light p-4 text-center d-flex flex-column align-items-center justify-content-center border-start border-md-dashed" style="min-width: 220px;">
+                        @{
+                            // Logic kept from your snippet
+                            var qrCodeData = new EventTicketing.Web.Services.TicketService(null).GenerateQrCodeBase64(ticket.TicketNumber);
+                        }
+                        <div class="bg-white p-2 shadow-sm mb-2 rounded">
+                            <img src="@qrCodeData" alt="QR Code" style="width: 130px; height: 130px;" />
+                        </div>
+                        <small class="text-muted fw-bold">SCAN AT ENTRANCE</small>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Professional Ticket Styling */
+    .ticket-container {
+        border-style: solid;
+        border-width: 1px;
+    }
+
+    .ticket-body {
+        min-height: 200px;
+    }
+
+    /* Dashed line effect between ticket info and QR */
+    .border-md-dashed {
+        border-left: 2px dashed #dee2e6 !important;
+    }
+
+    /* Perforation cut-out effect */
+    .perforation-dot {
+        position: absolute;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background-color: #f8f9fa; /* Matches page background */
+        border: 1px solid #dee2e6;
+        border-radius: 50%;
+        z-index: 2;
+    }
+
+    .top-dot {
+        top: -12px;
+    }
+
+    .bottom-dot {
+        bottom: -12px;
+    }
+
+    /* Print settings */
+    @@media print {
+        .btn, nav, .perforation-dot {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: none;
+        }
+
+        .ticket-container {
+            break-inside: avoid;
+            shadow: none !important;
+            border: 2px solid #000 !important;
+        }
+    }
+</style>

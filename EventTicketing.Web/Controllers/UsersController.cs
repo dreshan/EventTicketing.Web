@@ -48,12 +48,13 @@ namespace EventTicketing.Web.Controllers
         public IActionResult Create(bool IsAdminCreate)
         {
             var userRoles = _context.UserRoles
-            .ToList();
+                .Where(r => r.RoleName != "Admin")
+                .ToList();
             ViewBag.IsAdminCreate = IsAdminCreate;
             ViewBag.UserRoleList = new SelectList(
                 items: userRoles,
-                dataValueField: "Id",         
-                dataTextField: "RoleName"      
+                dataValueField: "Id",
+                dataTextField: "RoleName"
             );
             return View();
         }

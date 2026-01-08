@@ -1,54 +1,154 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
     ViewData["Title"] = "Customer Dashboard";
 }
 
-<h2>Welcome to Customer Dashboard</h2>
-
-<div class="row">
-    <!-- Upcoming Events Card -->
-    <div class="col-md-4">
-        <div class="card shadow p-3 mb-4">
-            <div class="card-body text-center">
-                <h5 class="card-title">Customer Searchs</h5>
-                <p class="card-text">Search and book upcoming events.</p>
-                <a asp-controller="Events" asp-action="CustomerSearch" class="btn btn-primary">Customer Search</a>
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center text-md-start">
+            <div class="d-flex align-items-center">
+                <div class="flex-grow-1">
+                    <h1 class="fw-bold text-dark mb-1">Hello, Welcome back! 👋</h1>
+                    <p class="text-muted fs-5">Ready for your next adventure? Find and manage your event tickets here.</p>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Upcoming Events Card -->
-    <div class="col-md-4">
-        <div class="card shadow p-3 mb-4">
-            <div class="card-body text-center">
-                <h5 class="card-title">Upcoming Events</h5>
-                <p class="card-text">View and book upcoming events.</p>
-                <a asp-controller="Events" asp-action="AvailableEvents" class="btn btn-primary">View Events</a>
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm bg-gradient-blue text-white overflow-hidden dashboard-card">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h3 class="fw-bold mb-2">Find Events</h3>
+                        <p class="mb-4 opacity-75">Browse concerts, theaters, and cultural festivals near you.</p>
+                        <a asp-controller="Events" asp-action="AvailableEvents" class="btn btn-light rounded-pill px-4 fw-bold shadow-sm">
+                            <i class="bi bi-compass me-2"></i>Explore Now
+                        </a>
+                    </div>
+                    <div class="d-none d-lg-block ms-3 opacity-25">
+                        <i class="bi bi-search display-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm bg-gradient-green text-white overflow-hidden dashboard-card">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h3 class="fw-bold mb-2">My Bookings</h3>
+                        <p class="mb-4 opacity-75">Access your tickets, check status, or manage cancellations.</p>
+                        <a asp-controller="CustomerDashboard" asp-action="MyBookings" class="btn btn-light rounded-pill px-4 fw-bold shadow-sm">
+                            <i class="bi bi-ticket-detailed me-2"></i>View My Tickets
+                        </a>
+                    </div>
+                    <div class="d-none d-lg-block ms-3 opacity-25">
+                        <i class="bi bi-qr-code display-1"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- My Bookings Card -->
-    <div class="col-md-4">
-        <div class="card shadow p-3 mb-4">
-            <div class="card-body text-center">
-                <h5 class="card-title">My Bookings</h5>
-                <p class="card-text">Confirm or cancel your bookings.</p>
-                <a asp-controller="CustomerDashboard" asp-action="MyBookings" class="btn btn-success">Manage Bookings</a>
-            </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a asp-controller="Events" asp-action="CustomerSearch" class="text-decoration-none">
+                <div class="card border-0 shadow-sm secondary-card p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-circle bg-light-primary me-4">
+                            <i class="bi bi-filter-right fs-3"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Advanced Search</h5>
+                            <p class="text-muted small mb-0">Search by date, category, or location</p>
+                        </div>
+                        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    </div>
+                </div>
+            </a>
         </div>
-    </div>
 
-    <!-- Edit Profile Card -->
-    <div class="col-md-4">
-        <div class="card shadow p-3 mb-4">
-            <div class="card-body text-center">
-                <h5 class="card-title">Edit Profile</h5>
-                <p class="card-text">Update your personal information.</p>
-                <a asp-controller="Users" asp-action="Edit" asp-route-id="@ViewBag.UserId" class="btn btn-outline-primary">Edit Profile</a>
-            </div>
+        <div class="col-md-6">
+            <a asp-controller="Users" asp-action="Edit" asp-route-id="@ViewBag.UserId" class="text-decoration-none">
+                <div class="card border-0 shadow-sm secondary-card p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-circle bg-light-info me-4">
+                            <i class="bi bi-person-gear fs-3"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Profile Settings</h5>
+                            <p class="text-muted small mb-0">Update your email and personal details</p>
+                        </div>
+                        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    </div>
+                </div>
+            </a>
         </div>
     </div>
 </div>
+
+<style>
+    body {
+        background-color: #f8fafc;
+    }
+
+    /* Modern Gradients */
+    .bg-gradient-blue {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .bg-gradient-green {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    /* Dashboard Cards */
+    .dashboard-card {
+        border-radius: 24px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important;
+        }
+
+    /* Secondary Navigation Cards - Horizontal Layout for better balance */
+    .secondary-card {
+        border-radius: 20px;
+        transition: all 0.2s ease-in-out;
+        border: 1px solid transparent;
+    }
+
+        .secondary-card:hover {
+            background-color: #ffffff;
+            border-color: #e2e8f0;
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        }
+
+    /* Icon circles */
+    .icon-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .bg-light-primary {
+        background-color: #eef2ff;
+        color: #4338ca;
+    }
+
+    .bg-light-info {
+        background-color: #f0f9ff;
+        color: #0369a1;
+    }
+
+    .secondary-card:hover .icon-circle {
+        transform: scale(1.1);
+        transition: transform 0.2s ease;
+    }
+</style>
